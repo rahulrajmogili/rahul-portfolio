@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rahul Raj Mogili — DevOps &amp; Full-Stack Engineer</title>
+<meta name="description" content="Architecting resilient infrastructure and optimizing enterprise release velocity. DevOps Engineer at Bank of America." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --ink:#0b1220;
+  --ink-2:#3c4658;
+  --ink-3:#69748a;
+  --line:rgba(11,18,32,.08);
+  --accent:#2f5cff;
+  --accent-ink:#1e3fd6;
+  --accent-soft:rgba(47,92,255,.08);
+  --green:#16a34a;
+  --glass:rgba(255,255,255,.72);
+  --shadow-sm:0 1px 2px rgba(11,18,32,.05),0 4px 14px rgba(11,18,32,.05);
+  --shadow-md:0 2px 6px rgba(11,18,32,.06),0 14px 38px rgba(11,18,32,.10);
+  --shadow-lg:0 8px 24px rgba(11,18,32,.10),0 28px 70px rgba(11,18,32,.16);
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:rgba(47,92,255,.18)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:104px 0}
+.t-all{transition:all .3s cubic-bezier(.4,0,.2,1)}
+
+/* ambient background */
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.orb-1{width:560px;height:560px;background:radial-gradient(circle,rgba(47,92,255,.16),transparent 70%);top:-180px;right:-120px}
+.orb-2{width:480px;height:480px;background:radial-gradient(circle,rgba(99,200,255,.14),transparent 70%);top:38%;left:-200px}
+.orb-3{width:520px;height:520px;background:radial-gradient(circle,rgba(168,128,255,.10),transparent 70%);bottom:-200px;right:8%}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border-bottom:1px solid var(--line);
+  transform:translateY(0);transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .3s;
+}
+.nav.hidden{transform:translateY(-100%)}
+.nav.scrolled{box-shadow:var(--shadow-sm)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.brand-name{font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.brand-status{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative;flex:none}
+.pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:var(--green);opacity:.4;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}80%,100%{transform:scale(1.9);opacity:0}}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  display:block;padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--ink-2);
+  transition:all .3s;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(11,18,32,.05)}
+.nav-links a.active{color:var(--accent-ink);background:var(--accent-soft)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  font-size:14px;font-weight:600;border-radius:12px;padding:11px 20px;
+  transition:all .3s cubic-bezier(.4,0,.2,1);white-space:nowrap;
+}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:#16203a}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(47,92,255,.30)}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(47,92,255,.38);background:var(--accent-ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(11,18,32,.16)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13px}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:10px}
+.hamburger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{padding:188px 0 110px;position:relative}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:500;
+  color:var(--accent-ink);background:var(--accent-soft);border:1px solid rgba(47,92,255,.18);
+  padding:7px 14px;border-radius:100px;margin-bottom:26px;
+}
+.hero h1{
+  font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.07;
+  max-width:880px;
+}
+.hero h1 .grad{
+  background:linear-gradient(95deg,var(--accent) 10%,#7c4dff 90%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:clamp(16px,1.6vw,18.5px);color:var(--ink-2);max-width:680px;margin:26px 0 38px;line-height:1.7}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+.hstat .num{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hstat .num em{font-style:normal;color:var(--accent)}
+.hstat .lbl{font-size:12.5px;color:var(--ink-3);font-weight:500;letter-spacing:.02em;margin-top:2px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* section headers */
+.sec-head{margin-bottom:52px;max-width:640px}
+.sec-tag{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:12px}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.sec-head p{color:var(--ink-2);margin-top:14px;font-size:16px}
+
+/* ============ TECH COMMAND CENTER ============ */
+.glass-card{
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow-md);border-radius:var(--r-lg);
+}
+.cmd-center{padding:38px}
+.cat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.cat-btn{
+  font-size:13px;font-weight:600;padding:10px 18px;border-radius:100px;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink-2);
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+.cat-btn:hover{border-color:rgba(47,92,255,.4);color:var(--accent-ink);transform:translateY(-1px)}
+.cat-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+.chip-grid{display:flex;flex-wrap:wrap;gap:11px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:500;
+  padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  transition:all .45s cubic-bezier(.4,0,.2,1);cursor:default;
+}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:#c2c9d6;transition:all .45s}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.chip.lit{
+  background:linear-gradient(135deg,rgba(47,92,255,.10),rgba(124,77,255,.08));
+  border-color:rgba(47,92,255,.45);color:var(--accent-ink);font-weight:600;
+  box-shadow:0 4px 16px rgba(47,92,255,.16);transform:translateY(-2px);
+}
+.chip.lit .dot{background:var(--accent);box-shadow:0 0 8px rgba(47,92,255,.6)}
+.chip.dim{opacity:.32;filter:saturate(.4)}
+.cmd-hint{font-size:12.5px;color:var(--ink-3);margin-top:24px;font-family:var(--mono)}
+
+/* ============ EXPERIENCE TIMELINE ============ */
+.xp-layout{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:start}
+.xp-tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:96px}
+.xp-tab{
+  text-align:left;padding:18px 20px;border-radius:var(--r-md);border:1px solid transparent;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.xp-tab::before{
+  content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
+  background:var(--accent);opacity:0;transition:opacity .3s;
+}
+.xp-tab:hover{background:#fff;border-color:var(--line)}
+.xp-tab.active{background:#fff;border-color:var(--line);box-shadow:var(--shadow-sm)}
+.xp-tab.active::before{opacity:1}
+.xp-tab .co{font-weight:700;font-size:14.5px;letter-spacing:-.01em}
+.xp-tab .role{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.xp-tab .dates{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:5px}
+.xp-panel{display:none;animation:fadeUp .45s cubic-bezier(.4,0,.2,1)}
+.xp-panel.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.xp-card{padding:36px}
+.xp-card h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.xp-meta{font-size:13.5px;color:var(--ink-3);margin:4px 0 22px;font-weight:500}
+.metric-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.metric-badge{
+  background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;min-width:150px;
+  transition:all .3s;
+}
+.metric-badge:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.metric-badge .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.metric-badge .v span{color:#7da2ff}
+.metric-badge .k{font-size:11px;opacity:.7;margin-top:4px;font-weight:500;letter-spacing:.03em}
+.xp-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.xp-list li{display:flex;gap:13px;font-size:14.5px;color:var(--ink-2);line-height:1.65}
+.xp-list li::before{
+  content:'';flex:none;width:7px;height:7px;border-radius:2.5px;background:var(--accent);
+  margin-top:8px;transform:rotate(45deg);
+}
+.xp-list strong{color:var(--ink);font-weight:600}
+.xp-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.tool-pill{font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);font-weight:500}
+
+/* ============ PROJECTS ============ */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.proj-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),#7c4dff);opacity:0;transition:opacity .35s;
+}
+.proj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(47,92,255,.25)}
+.proj-card:hover::before{opacity:1}
+.proj-icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+  background:var(--accent-soft);margin-bottom:20px;
+}
+.proj-card h3{font-size:17.5px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.proj-stat{
+  font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);font-weight:600;
+  margin-top:8px;display:inline-flex;align-items:center;gap:6px;
+}
+.proj-card p{font-size:14px;color:var(--ink-2);margin:12px 0 18px;flex:1}
+.proj-tech{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.proj-tech span{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:6px;background:rgba(11,18,32,.05);color:var(--ink-2)}
+.proj-link{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);
+  transition:all .3s;
+}
+.proj-link svg{transition:transform .3s}
+.proj-link:hover{color:var(--accent-ink)}
+.proj-link:hover svg{transform:translateX(3px)}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.contact-list{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.contact-item{
+  display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-md);
+  background:#fff;border:1px solid var(--line);transition:all .3s;
+}
+.contact-item:hover{transform:translateX(4px);box-shadow:var(--shadow-sm);border-color:rgba(47,92,255,.3)}
+.contact-item .ico{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;font-size:17px;flex:none}
+.contact-item .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
+.contact-item .v{font-size:14px;font-weight:600;margin-top:1px}
+.form-card{padding:36px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+.field input,.field textarea{
+  font-family:inherit;font-size:14px;padding:13px 16px;border-radius:11px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none;
+  transition:all .3s;resize:vertical;
+}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,92,255,.10)}
+.intent-row{display:flex;gap:10px;flex-wrap:wrap}
+.intent-opt{
+  font-size:13px;font-weight:600;padding:10px 16px;border-radius:100px;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink-2);transition:all .3s;
+}
+.intent-opt:hover{border-color:rgba(47,92,255,.4)}
+.intent-opt.sel{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(47,92,255,.3)}
+.form-success{
+  display:none;align-items:center;gap:10px;margin-top:18px;padding:14px 18px;border-radius:11px;
+  background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.25);color:#15803d;font-size:13.5px;font-weight:600;
+}
+.form-success.show{display:flex;animation:fadeUp .4s}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:34px 0;background:rgba(255,255,255,.6)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot p{font-size:13px;color:var(--ink-3)}
+.foot .mono{font-family:var(--mono);font-size:12px}
+
+/* ============ CHATBOT ============ */
+.fab{
+  position:fixed;bottom:28px;right:28px;z-index:100;
+  width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;box-shadow:var(--shadow-lg);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+.fab:hover{transform:scale(1.08) translateY(-2px);background:var(--accent)}
+.fab svg{transition:all .25s;position:absolute}
+.fab .ic-close{opacity:0;transform:rotate(-90deg) scale(.5)}
+.fab.open .ic-chat{opacity:0;transform:rotate(90deg) scale(.5)}
+.fab.open .ic-close{opacity:1;transform:none}
+.fab-ping{
+  position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;
+  background:var(--green);border:2.5px solid var(--ink);
+}
+.chat-drawer{
+  position:fixed;bottom:104px;right:28px;z-index:99;
+  width:400px;max-width:calc(100vw - 40px);height:560px;max-height:calc(100vh - 150px);
+  background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.8);border-radius:20px;box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;
+  transition:all .4s cubic-bezier(.34,1.4,.64,1);
+}
+.chat-drawer.open{opacity:1;transform:none;pointer-events:auto}
+.chat-head{
+  display:flex;align-items:center;gap:12px;padding:16px 20px;
+  background:var(--ink);color:#fff;flex:none;
+}
+.chat-avatar{
+  width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c4dff);
+  display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;
+}
+.chat-head .nm{font-size:14px;font-weight:700;line-height:1.25}
+.chat-head .st{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.75}
+.chat-head .st .pulse::after{background:var(--green)}
+.chat-term-dots{margin-left:auto;display:flex;gap:6px}
+.chat-term-dots i{width:10px;height:10px;border-radius:50%;display:block}
+.chat-term-dots i:nth-child(1){background:#ff5f57}
+.chat-term-dots i:nth-child(2){background:#febc2e}
+.chat-term-dots i:nth-child(3){background:#28c840}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.chat-body::-webkit-scrollbar{width:5px}
+.chat-body::-webkit-scrollbar-thumb{background:rgba(11,18,32,.15);border-radius:5px}
+.msg{max-width:86%;padding:11px 15px;border-radius:15px;font-size:13.5px;line-height:1.55;animation:msgIn .35s cubic-bezier(.34,1.3,.64,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.msg.bot{background:#fff;border:1px solid var(--line);color:var(--ink-2);align-self:flex-start;border-bottom-left-radius:5px;box-shadow:var(--shadow-sm)}
+.msg.bot strong{color:var(--ink)}
+.msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.typing{display:flex;gap:5px;padding:14px 16px;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:15px;border-bottom-left-radius:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa4b8;animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chat-suggest{display:flex;flex-direction:column;gap:8px;padding:0 18px 10px;flex:none}
+.suggest-btn{
+  text-align:left;font-size:12.5px;font-weight:500;padding:10px 14px;border-radius:11px;
+  background:rgba(47,92,255,.06);border:1px solid rgba(47,92,255,.2);color:var(--accent-ink);
+  transition:all .3s;
+}
+.suggest-btn:hover{background:rgba(47,92,255,.12);transform:translateX(3px)}
+.chat-input{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line);background:rgba(255,255,255,.7);flex:none}
+.chat-input input{
+  flex:1;font-family:inherit;font-size:13.5px;padding:11px 15px;border-radius:100px;
+  border:1.5px solid var(--line);outline:none;background:#fff;transition:all .3s;
+}
+.chat-input input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,92,255,.10)}
+.chat-send{
+  width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;flex:none;
+  display:grid;place-items:center;transition:all .3s;
+}
+.chat-send:hover{background:var(--accent-ink);transform:scale(1.06)}
+
+/* terminal preview card in hero area */
+.term-card{
+  margin-top:72px;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);background:#0d1424;
+}
+.term-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;background:#111a30;border-bottom:1px solid rgba(255,255,255,.06)}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}
+.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.45);margin-left:8px}
+.term-body{padding:24px 26px;font-family:var(--mono);font-size:13px;line-height:1.85;color:#c8d4ee;min-height:172px}
+.term-body .pr{color:#5eead4}
+.term-body .cmd{color:#fff}
+.term-body .ok{color:#4ade80}
+.term-body .muted{color:#6b7a99}
+.caret{display:inline-block;width:8px;height:15px;background:#5eead4;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .xp-layout{grid-template-columns:1fr;gap:24px}
+  .xp-tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .xp-tab{min-width:215px;flex:none}
+  .contact-grid{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:760px){
+  section{padding:72px 0}
+  .wrap{padding:0 20px}
+  .hero{padding:140px 0 80px}
+  .proj-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .hero-stats{gap:28px}
+  .nav-links{
+    position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:4px;padding:16px 20px 22px;
+    background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);
+    transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s;
+  }
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .hamburger{display:flex}
+  .nav-cta .btn{display:none}
+  .cmd-center,.xp-card,.form-card{padding:24px}
+  .chat-drawer{right:14px;bottom:96px}
+  .fab{right:18px;bottom:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-name">Rahul Raj Mogili</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#terminal">Interactive Terminal</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#" onclick="alert('Resume download — attach Rahul_Raj_Mogili_Resume.pdf to this link.');return false;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="wrap">
+    <div class="reveal in">
+      <span class="hero-kicker">$ whoami&nbsp;&nbsp;→&nbsp;&nbsp;DevOps Engineer @ Bank of America</span>
+      <h1>Scaling Infrastructure.<br/><span class="grad">Speeding Up Releases. Cutting the Downtime.</span></h1>
+      <p class="hero-sub">Over <strong>6 years of expertise</strong> building automated CI/CD pipelines, containerizing workloads, and managing scalable multi-environment cloud architectures — currently driving infrastructure efficiency at <strong>Bank of America</strong>.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-accent">Explore Infrastructure Projects</a>
+        <button class="btn btn-ghost" onclick="openChat()">Launch Interactive Assistant ✦</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num"><em>60%</em></div><div class="lbl">Faster Deployment Cycles</div></div>
+        <div class="hstat"><div class="num"><em>50%</em></div><div class="lbl">Release Throughput Gain</div></div>
+        <div class="hstat"><div class="num"><em>99.9%</em></div><div class="lbl">Platform Uptime Maintained</div></div>
+        <div class="hstat"><div class="num"><em>20+</em></div><div class="lbl">Enterprise Apps Automated</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TECH COMMAND CENTER ============ -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">// Live Tech Stack</span>
+      <h2>Command Center</h2>
+      <p>Select a discipline to illuminate the corresponding tools across the matrix.</p>
+    </div>
+    <div class="glass-card cmd-center reveal">
+      <div class="cat-row" id="catRow">
+        <button class="cat-btn active" data-cat="all">All Systems</button>
+        <button class="cat-btn" data-cat="iac">Infrastructure as Code</button>
+        <button class="cat-btn" data-cat="cicd">CI/CD &amp; Release Automation</button>
+        <button class="cat-btn" data-cat="cloud">Cloud Platforms</button>
+        <button class="cat-btn" data-cat="containers">Containers &amp; Orchestration</button>
+        <button class="cat-btn" data-cat="data">Databases &amp; APIs</button>
+      </div>
+      <div class="chip-grid" id="chipGrid">
+        <span class="chip" data-cats="iac"><i class="dot"></i>Terraform</span>
+        <span class="chip" data-cats="iac cicd"><i class="dot"></i>Ansible</span>
+        <span class="chip" data-cats="cicd"><i class="dot"></i>Ansible Tower</span>
+        <span class="chip" data-cats="cicd"><i class="dot"></i>Jenkins</span>
+        <span class="chip" data-cats="cicd"><i class="dot"></i>Digital.ai</span>
+        <span class="chip" data-cats="cicd"><i class="dot"></i>Bitbucket</span>
+        <span class="chip" data-cats="cicd"><i class="dot"></i>JFrog Artifactory</span>
+        <span class="chip" data-cats="cloud"><i class="dot"></i>AWS EC2</span>
+        <span class="chip" data-cats="cloud data"><i class="dot"></i>AWS S3</span>
+        <span class="chip" data-cats="cloud"><i class="dot"></i>AWS Lambda</span>
+        <span class="chip" data-cats="cloud data"><i class="dot"></i>AWS RDS</span>
+        <span class="chip" data-cats="cloud containers"><i class="dot"></i>AWS EKS</span>
+        <span class="chip" data-cats="containers"><i class="dot"></i>Docker</span>
+        <span class="chip" data-cats="containers"><i class="dot"></i>Kubernetes</span>
+        <span class="chip" data-cats="cicd"><i class="dot"></i>Python</span>
+        <span class="chip" data-cats="data"><i class="dot"></i>MongoDB</span>
+        <span class="chip" data-cats="data"><i class="dot"></i>GraphQL</span>
+        <span class="chip" data-cats="data"><i class="dot"></i>Node.js / Express</span>
+        <span class="chip" data-cats="data"><i class="dot"></i>Meteor.js</span>
+        <span class="chip" data-cats="data"><i class="dot"></i>React.js</span>
+      </div>
+      <p class="cmd-hint" id="cmdHint">→ 20 tools online · all systems nominal</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">// Career Timeline</span>
+      <h2>Professional Chapters</h2>
+      <p>Six years of progressively deeper ownership across enterprise release engineering and cloud platforms.</p>
+    </div>
+    <div class="xp-layout reveal">
+      <div class="xp-tabs" role="tablist">
+        <button class="xp-tab active" data-xp="bofa" role="tab">
+          <div class="co">Bank of America</div>
+          <div class="role">DevOps Engineer</div>
+          <div class="dates">Nov 2021 — Present</div>
+        </button>
+        <button class="xp-tab" data-xp="uh" role="tab">
+          <div class="co">University of Houston</div>
+          <div class="role">DevOps &amp; Full-Stack Engineer</div>
+          <div class="dates">Aug 2019 — May 2021</div>
+        </button>
+      </div>
+      <div>
+        <div class="xp-panel show glass-card xp-card" id="xp-bofa">
+          <h3>Bank of America</h3>
+          <div class="xp-meta">DevOps Engineer · Nov 2021 – Present · Enterprise Release Engineering</div>
+          <div class="metric-row">
+            <div class="metric-badge"><div class="v"><span>−60%</span></div><div class="k">Deployment Cycle Time</div></div>
+            <div class="metric-badge"><div class="v"><span>+50%</span></div><div class="k">Release Throughput</div></div>
+            <div class="metric-badge"><div class="v"><span>2h → 30m</span></div><div class="k">Average MTTR</div></div>
+          </div>
+          <ul class="xp-list">
+            <li>Automating infrastructure provisioning for <strong>20+ enterprise applications</strong> using Terraform &amp; AWS across multi-environment architectures (POC, Non-Prod, Prod).</li>
+            <li>Configuring <strong>event-driven Python Lambda architectures</strong> and executing multi-environment pipeline designs via Digital.ai and Ansible Tower.</li>
+            <li>Spearheaded <strong>Level-3 enterprise middleware support</strong> (Mulesoft, Tomcat, WebSphere, JBOSS), slashing average MTTR from 2 hours down to under 30 minutes.</li>
+          </ul>
+          <div class="xp-tools">
+            <span class="tool-pill">Terraform</span><span class="tool-pill">AWS</span><span class="tool-pill">Ansible Tower</span><span class="tool-pill">Jenkins</span><span class="tool-pill">Digital.ai</span><span class="tool-pill">Python</span><span class="tool-pill">Lambda</span>
+          </div>
+        </div>
+        <div class="xp-panel glass-card xp-card" id="xp-uh">
+          <h3>University of Houston</h3>
+          <div class="xp-meta">DevOps &amp; Full-Stack Engineer · Aug 2019 – May 2021 · Research Cloud Platforms</div>
+          <div class="metric-row">
+            <div class="metric-badge"><div class="v"><span>99.9%</span></div><div class="k">Application Uptime</div></div>
+            <div class="metric-badge"><div class="v"><span>16</span></div><div class="k">Distributed Sensor Sites</div></div>
+            <div class="metric-badge"><div class="v"><span>10 min</span></div><div class="k">Automated Push Interval</div></div>
+          </div>
+          <ul class="xp-list">
+            <li>Designed distributed <strong>air-quality sensor network infrastructures on AWS</strong> hosting 16 sites while safely maintaining 99.9% application uptime.</li>
+            <li>Engineered <strong>real-time data pipelines</strong> pushing metrics via Meteor.js directly to the Texas Commission on Environmental Quality (TCEQ) on fixed 10-minute automated intervals.</li>
+          </ul>
+          <div class="xp-tools">
+            <span class="tool-pill">AWS</span><span class="tool-pill">Meteor.js</span><span class="tool-pill">Node.js</span><span class="tool-pill">MongoDB</span><span class="tool-pill">MERN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">// Selected Work</span>
+      <h2>Project Showcase</h2>
+      <p>Production systems with real users, real data, and real uptime requirements.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj-card reveal">
+        <div class="proj-icon">🌐</div>
+        <h3>HNET Data Maps &amp; Air Quality Infrastructure</h3>
+        <span class="proj-stat">⚡ 10K+ daily payloads · sub-200ms responses</span>
+        <p>High-frequency, real-time metrics data ingestion engine capturing regional climate data. Handles 10K+ daily device sensor payloads with response thresholds under 200ms.</p>
+        <div class="proj-tech"><span>Meteor.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB Indexing</span><span>Highcharts</span></div>
+        <a class="proj-link" href="https://github.com/rahulrajmogili/HNETDataMaps/tree/frontend" target="_blank" rel="noopener">
+          View Source on GitHub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="proj-card reveal" style="transition-delay:.08s">
+        <div class="proj-icon">🏛️</div>
+        <h3>Syrios Digital Humanities Platform</h3>
+        <span class="proj-stat">📈 +120% organic web traffic</span>
+        <p>Full lifecycle cloud platform transforming complex coin collections into public-facing, interactive maps. Increased organic platform web traffic by 120% through smart optimization.</p>
+        <div class="proj-tech"><span>React.js</span><span>GraphQL</span><span>Node.js</span><span>MongoDB</span><span>Tableau Maps</span><span>Tailwind CSS</span></div>
+        <a class="proj-link" href="https://github.com/DataAnalyticsinStudentHands/Syrios_frontend" target="_blank" rel="noopener">
+          View Source on GitHub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="proj-card reveal" style="transition-delay:.16s">
+        <div class="proj-icon">🚗</div>
+        <h3>CougarRide iOS Application</h3>
+        <span class="proj-stat">📱 Dual rider + driver native interfaces</span>
+        <p>Highly responsive two-user (rider and driver interfaces) regional carpooling framework custom built inside native iOS environments.</p>
+        <div class="proj-tech"><span>Swift</span><span>Xcode</span><span>Firebase Auth</span><span>Apple MapKit</span></div>
+        <a class="proj-link" href="https://github.com/rahulrajmogili/CougarRide" target="_blank" rel="noopener">
+          View Source on GitHub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERMINAL ============ -->
+<section id="terminal" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">// Interactive Terminal</span>
+      <h2>Talk to the Infrastructure</h2>
+      <p>An interactive assistant trained on Rahul's career. Ask it anything a recruiter would — or open the live chat in the corner.</p>
+    </div>
+    <div class="term-card reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>rahul@portfolio — zsh — assistant</span></div>
+      <div class="term-body" id="termBody">
+        <div><span class="pr">➜&nbsp;</span><span class="cmd" id="termType"></span><span class="caret"></span></div>
+        <div id="termOut" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px" class="reveal">
+      <button class="btn btn-ghost btn-sm" onclick="askPreset(0)">💬 What did you achieve at Bank of America?</button>
+      <button class="btn btn-ghost btn-sm" onclick="askPreset(1)">💬 What is your core cloud infrastructure stack?</button>
+      <button class="btn btn-ghost btn-sm" onclick="askPreset(2)">💬 Show me your full-stack development experience.</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="sec-tag">// Get In Touch</span>
+        <h2 style="font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em">Let's Build Something Resilient.</h2>
+        <div class="contact-list">
+          <div class="contact-item"><div class="ico">📍</div><div><div class="k">Location</div><div class="v">New Jersey, USA</div></div></div>
+          <a class="contact-item" href="mailto:mogilirahulraj9@gmail.com"><div class="ico">📧</div><div><div class="k">Email</div><div class="v">mogilirahulraj9@gmail.com</div></div></a>
+          <a class="contact-item" href="tel:+17134014319"><div class="ico">📱</div><div><div class="k">Phone</div><div class="v">+1 (713) 401-4319</div></div></a>
+          <a class="contact-item" href="https://linkedin.com/in/rahulrajmogili" target="_blank" rel="noopener"><div class="ico">🔗</div><div><div class="k">LinkedIn</div><div class="v">linkedin.com/in/rahulrajmogili</div></div></a>
+        </div>
+      </div>
+      <div class="glass-card form-card reveal">
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="field"><label for="fName">Name</label><input id="fName" type="text" placeholder="Jane Smith" required /></div>
+            <div class="field"><label for="fCompany">Company</label><input id="fCompany" type="text" placeholder="Acme Corp" /></div>
+            <div class="field full">
+              <label>Intent</label>
+              <div class="intent-row" id="intentRow">
+                <button type="button" class="intent-opt sel">Interview Request</button>
+                <button type="button" class="intent-opt">Networking</button>
+                <button type="button" class="intent-opt">Project Collaboration</button>
+              </div>
+            </div>
+            <div class="field full"><label for="fMsg">Message</label><textarea id="fMsg" rows="5" placeholder="Tell me about the role or opportunity…" required></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-accent" style="margin-top:22px;width:100%">Send Message →</button>
+          <div class="form-success" id="formSuccess">✓ Message captured — Rahul will respond within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Rahul Raj Mogili. Designed with precision.</p>
+    <p class="mono">deploy: <span style="color:var(--green)">●</span> production · build passing</p>
+  </div>
+</footer>
+
+<!-- ============ CHATBOT ============ -->
+<button class="fab" id="fab" aria-label="Open assistant" onclick="toggleChat()">
+  <svg class="ic-chat" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  <span class="fab-ping"></span>
+</button>
+
+<div class="chat-drawer" id="chatDrawer">
+  <div class="chat-head">
+    <div class="chat-avatar">RM</div>
+    <div>
+      <div class="nm">Rahul · DevOps Assistant</div>
+      <div class="st"><span class="pulse"></span>online — responses simulated</div>
+    </div>
+    <div class="chat-term-dots"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Hi, I'm Rahul's interactive guide. 👋 Ask me about his work at <strong>Bank of America</strong>, his <strong>cloud stack</strong>, or his <strong>full-stack background</strong> — or pick a prompt below.</div>
+  </div>
+  <div class="chat-suggest" id="chatSuggest">
+    <button class="suggest-btn" onclick="sendChat('What did you achieve at Bank of America?')">💬 What did you achieve at Bank of America?</button>
+    <button class="suggest-btn" onclick="sendChat('What is your core cloud infrastructure stack?')">💬 What is your core cloud infrastructure stack?</button>
+    <button class="suggest-btn" onclick="sendChat('Show me your full-stack development experience.')">💬 Show me your full-stack development experience.</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Ask about Rahul's experience…" onkeydown="if(event.key==='Enter')sendChat()" />
+    <button class="chat-send" onclick="sendChat()" aria-label="Send">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ---------- Nav: hide on scroll down, show on scroll up ---------- */
+const nav=document.getElementById('nav');
+let lastY=0;
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  nav.classList.toggle('scrolled',y>10);
+  if(y>120&&y>lastY) nav.classList.add('hidden'); else nav.classList.remove('hidden');
+  lastY=y;
+  // active link highlight
+  document.querySelectorAll('section[id],header[id]').forEach(sec=>{
+    const r=sec.getBoundingClientRect();
+    if(r.top<=110&&r.bottom>110){
+      document.querySelectorAll('.nav-links a').forEach(a=>
+        a.classList.toggle('active',a.getAttribute('href')==='#'+sec.id));
+    }
+  });
+},{passive:true});
+
+/* mobile menu */
+const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('navLinks');
+hamburger.onclick=()=>{hamburger.classList.toggle('open');navLinks.classList.toggle('open')};
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>{hamburger.classList.remove('open');navLinks.classList.remove('open')});
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Tech Command Center ---------- */
+const chips=[...document.querySelectorAll('.chip')];
+const catBtns=[...document.querySelectorAll('.cat-btn')];
+const hint=document.getElementById('cmdHint');
+const catNames={all:'all systems nominal',iac:'Infrastructure as Code',cicd:'CI/CD & Release Automation',cloud:'Cloud Platforms',containers:'Containers & Orchestration',data:'Databases & APIs'};
+catBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  catBtns.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cat=btn.dataset.cat;
+  let lit=0;
+  chips.forEach(c=>{
+    const match=cat==='all'||c.dataset.cats.split(' ').includes(cat);
+    c.classList.toggle('lit',cat!=='all'&&match);
+    c.classList.toggle('dim',cat!=='all'&&!match);
+    if(match)lit++;
+  });
+  hint.textContent=cat==='all'
+    ? `→ ${chips.length} tools online · all systems nominal`
+    : `→ ${lit} tools matched · filter: ${catNames[cat]}`;
+}));
+
+/* ---------- Experience Tabs ---------- */
+document.querySelectorAll('.xp-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.xp-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.xp-panel').forEach(p=>p.classList.remove('show'));
+  tab.classList.add('active');
+  document.getElementById('xp-'+tab.dataset.xp).classList.add('show');
+}));
+
+/* ---------- Chatbot ---------- */
+const RESPONSES=[
+  {keys:['bank of america','bofa','achieve','bank'],
+   text:"At Bank of America, I architect end-to-end CI/CD pipelines across multi-environment architectures (POC, Non-Prod, Prod) using <strong>Ansible Tower, Jenkins, and Digital.ai</strong>. My automation work achieved a <strong>60% reduction in deployment cycle time</strong> and reduced manual intervention, scaling release throughput by <strong>50%</strong>."},
+  {keys:['stack','cloud','infrastructure','aws','terraform','tools'],
+   text:"I specialize in Cloud &amp; IaC: <strong>AWS (EC2, S3, Lambda, RDS, EKS)</strong> and architecting version-controlled, repeatable infrastructure with <strong>Terraform</strong>. For CI/CD, I leverage <strong>Ansible, Jenkins, Bitbucket, and JFrog</strong>."},
+  {keys:['full-stack','full stack','fullstack','mern','frontend','development experience','houston','university'],
+   text:"I have deep engineering roots in the <strong>MERN stack and Meteor.js</strong> from my tenure at the University of Houston, where I architected cloud platforms with <strong>99.9% uptime</strong> processing real-time environmental metrics."},
+  {keys:['contact','email','reach','hire','phone','linkedin'],
+   text:"You can reach Rahul at <strong>mogilirahulraj9@gmail.com</strong>, <strong>+1 (713) 401-4319</strong>, or on LinkedIn at <strong>linkedin.com/in/rahulrajmogili</strong>. He's based in New Jersey, USA and available for select roles."},
+  {keys:['resume','cv'],
+   text:"Use the <strong>Download Resume</strong> button in the navigation bar at the top of the page to grab a copy of Rahul's full resume."}
+];
+const FALLBACK="Great question! I can speak to Rahul's <strong>Bank of America achievements</strong>, his <strong>cloud &amp; IaC stack</strong>, his <strong>full-stack development experience</strong>, or how to <strong>contact him</strong>. Try one of the prompts below.";
+const drawer=document.getElementById('chatDrawer'),fab=document.getElementById('fab');
+const chatBody=document.getElementById('chatBody'),chatInput=document.getElementById('chatInput');
+function toggleChat(){drawer.classList.toggle('open');fab.classList.toggle('open');if(drawer.classList.contains('open'))setTimeout(()=>chatInput.focus(),350)}
+function openChat(){if(!drawer.classList.contains('open'))toggleChat()}
+function addMsg(html,who){
+  const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;
+  chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;return d;
+}
+function botReply(q){
+  const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
+  chatBody.appendChild(t);chatBody.scrollTop=chatBody.scrollHeight;
+  const lower=q.toLowerCase();
+  const hit=RESPONSES.find(r=>r.keys.some(k=>lower.includes(k)));
+  setTimeout(()=>{t.remove();addMsg(hit?hit.text:FALLBACK,'bot')},900+Math.random()*500);
+}
+function sendChat(preset){
+  const q=preset||chatInput.value.trim();
+  if(!q)return;
+  if(!preset)chatInput.value='';
+  openChat();
+  addMsg(q.replace(/</g,'&lt;'),'user');
+  botReply(q);
+}
+
+/* ---------- Terminal typing demo ---------- */
+const TERM_SCRIPTS=[
+  {cmd:'rahul --query "bank-of-america --achievements"',
+   out:'<span class="ok">✔ pipeline architecture</span> — end-to-end CI/CD across POC / Non-Prod / Prod via Ansible Tower, Jenkins &amp; Digital.ai<br><span class="ok">✔ deployment cycle time</span> — reduced <b style="color:#7da2ff">60%</b> · release throughput scaled <b style="color:#7da2ff">+50%</b><br><span class="ok">✔ L3 middleware support</span> — Mulesoft, Tomcat, WebSphere, JBOSS · MTTR 2h → &lt;30m'},
+  {cmd:'rahul --query "core-cloud-stack"',
+   out:'<span class="ok">✔ cloud</span> — AWS: EC2 · S3 · Lambda · RDS · EKS<br><span class="ok">✔ iac</span> — Terraform (version-controlled, repeatable infrastructure)<br><span class="ok">✔ ci/cd</span> — Ansible · Jenkins · Bitbucket · JFrog'},
+  {cmd:'rahul --query "full-stack-experience"',
+   out:'<span class="ok">✔ stack</span> — MERN + Meteor.js @ University of Houston<br><span class="ok">✔ platform</span> — 99.9% uptime · real-time environmental metrics<br><span class="ok">✔ pipeline</span> — automated 10-min pushes to TCEQ across 16 sensor sites'}
+];
+const termType=document.getElementById('termType'),termOut=document.getElementById('termOut');
+let termIdx=0,termTimer=null;
+function runTerm(i){
+  clearTimeout(termTimer);
+  const s=TERM_SCRIPTS[i];termType.textContent='';termOut.innerHTML='';
+  let p=0;
+  (function type(){
+    if(p<=s.cmd.length){termType.textContent=s.cmd.slice(0,p++);termTimer=setTimeout(type,26)}
+    else termTimer=setTimeout(()=>{termOut.innerHTML=s.out},420);
+  })();
+}
+function askPreset(i){termIdx=i;runTerm(i);
+  document.getElementById('terminal').scrollIntoView({behavior:'smooth',block:'center'});}
+/* auto-cycle until user interacts */
+let termAuto=setInterval(()=>{termIdx=(termIdx+1)%TERM_SCRIPTS.length;runTerm(termIdx)},9000);
+document.querySelectorAll('[onclick^="askPreset"]').forEach(b=>b.addEventListener('click',()=>clearInterval(termAuto)));
+runTerm(0);
+
+/* ---------- Contact form ---------- */
+document.querySelectorAll('.intent-opt').forEach(o=>o.addEventListener('click',()=>{
+  document.querySelectorAll('.intent-opt').forEach(x=>x.classList.remove('sel'));
+  o.classList.add('sel');
+}));
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('formSuccess').classList.add('show');
+  e.target.querySelectorAll('input,textarea').forEach(f=>f.value='');
+  setTimeout(()=>document.getElementById('formSuccess').classList.remove('show'),6000);
+});
+</script>
+</body>
+</html>
